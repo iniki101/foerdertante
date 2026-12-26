@@ -98,7 +98,14 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 .lead-fields input{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--surface);box-sizing:border-box}
 .lead-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .lead-ok{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--text)}
-@media (max-width:720px){.lead-fields{grid-template-columns:1fr}.lead-actions .btn{width:100%}}
+.answer-box{margin-top:20px;padding:18px 18px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2)}
+.answer-box h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px;margin:0 0 12px;color:var(--ink)}
+.answer-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.answer-list li{display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:8px 14px;font-size:15px;line-height:1.45;color:var(--text)}
+.answer-list strong{font-weight:600;color:var(--ink)}
+.answer-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.answer-hint{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+@media (max-width:720px){.lead-fields{grid-template-columns:1fr}.lead-actions .btn,.answer-actions .btn2{width:100%}.answer-list li{grid-template-columns:1fr;gap:2px}}
 </style>
 <script type="application/ld+json">
 {
@@ -216,6 +223,14 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 <a class="btn2" id="cta-check" href="/#offers">Oder direkt mit dem Grant Check (€ 290) starten</a>
 </div>
 <p class="micro">In 15 Minuten bekommen Sie ein ehrliches Ja oder Nein — ohne Verkaufsdruck.</p>
+<div class="answer-box" id="answer-summary">
+<h3>Ihre Angaben für das Gespräch</h3>
+<ul class="answer-list" id="answer-summary-list"></ul>
+<div class="answer-actions">
+<button type="button" class="btn2" id="btn-copy-summary">Antworten für das Gespräch kopieren</button>
+</div>
+<p class="answer-hint">Einfach beim Buchen im Notizfeld einfügen — so starten wir im Gespräch direkt konkret.</p>
+</div>
 <div class="lead-soft" id="email-lead">
 <h3>Noch nicht bereit für einen Termin?</h3>
 <p>Ergebnis &amp; passende Checkliste per E-Mail erhalten. Ohne Kalender, ohne Verpflichtung.</p>
@@ -570,6 +585,63 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
     return "https://foerdertante.at/foerder-check/";
   }
 
+  function summaryText(m){
+    return [
+      "Förder-Check Angaben",
+      "Standort: "+(LABELS.location[answers.location]||""),
+      "Unternehmensphase: "+(LABELS.size[answers.size]||""),
+      "Vorhaben: "+(LABELS.goal[answers.goal]||""),
+      "Budget: "+(LABELS.budget[answers.budget]||""),
+      "Zeitrahmen: "+(LABELS.timing[answers.timing]||""),
+      "Empfohlene Spur: "+((m&&m.title)||"")
+    ].join("\n");
+  }
+
+  function renderAnswerSummary(m){
+    var list=document.getElementById("answer-summary-list");
+    var rows=[
+      ["Standort", LABELS.location[answers.location]],
+      ["Unternehmensphase", LABELS.size[answers.size]],
+      ["Vorhaben", LABELS.goal[answers.goal]],
+      ["Budget", LABELS.budget[answers.budget]],
+      ["Zeitrahmen", LABELS.timing[answers.timing]],
+      ["Empfohlene Spur", m.title]
+    ];
+    list.innerHTML=rows.map(function(row){
+      return "<li><strong>"+row[0]+"</strong><span>"+row[1]+"</span></li>";
+    }).join("");
+    var btn=document.getElementById("btn-copy-summary");
+    btn.textContent="Antworten für das Gespräch kopieren";
+    btn.disabled=false;
+  }
+
+  function copySummary(){
+    var btn=document.getElementById("btn-copy-summary");
+    var text=summaryText(lastMatch);
+    function done(){
+      btn.textContent="Kopiert!";
+      track("foerder_check_copy_summary",{recommended_track:(lastMatch&&lastMatch.title)||""});
+      setTimeout(function(){btn.textContent="Antworten für das Gespräch kopieren"},1800);
+    }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;
+      ta.setAttribute("readonly","");
+      ta.style.position="absolute";
+      ta.style.left="-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try{document.execCommand("copy")}catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function fillLeadFields(m){
     document.getElementById("fc-h-location").value=LABELS.location[answers.location]||"";
     document.getElementById("fc-h-size").value=LABELS.size[answers.size]||"";
@@ -607,6 +679,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
     lastMatch=m;
     resetLeadForm();
     fillLeadFields(m);
+    renderAnswerSummary(m);
     document.getElementById("result-title").textContent=m.title;
     document.getElementById("result-lead").textContent=m.lead;
     document.getElementById("result-programs").innerHTML=m.programs.map(programCard).join("");
@@ -702,6 +775,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
   restart.addEventListener("click",reset);
   document.getElementById("btn-back-result").addEventListener("click",goBack);
   document.getElementById("btn-restart-result").addEventListener("click",reset);
+  document.getElementById("btn-copy-summary").addEventListener("click",copySummary);
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape" && !result.hidden) return;
   });

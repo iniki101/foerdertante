@@ -17,7 +17,6 @@ Danach erscheint der DSGVO-Banner (`Nur notwendige` / `Statistik akzeptieren`). 
 - `foerder_check_start`
 - `foerder_check_step` (`step_number`, `question_id`)
 - `foerder_check_complete` (`recommended_track`)
+- `foerder_check_copy_summary` (`recommended_track`)
 - `foerder_check_email_lead`
 - `booking_cta_click` (`cta_location`) plus Google-Ads-Conversion, wenn `adsBookingLabel` gesetzt ist
-
-`foerder_check_copy_summary` ist vorbereitet, falls der Kopier-Button später ergänzt wird.
