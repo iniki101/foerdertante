@@ -90,6 +90,15 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:16px;z-index:80;background:var(--surface);padding:10px 14px;border-radius:8px}
 [hidden]{display:none!important}
+.lead-soft{margin-top:28px;padding-top:22px;border-top:1px solid var(--border)}
+.lead-soft h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 8px;color:var(--ink)}
+.lead-soft p{margin:0 0 14px;font-size:16px;line-height:1.6;color:var(--text)}
+.lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead-fields label{display:flex;flex-direction:column;gap:6px;font:600 14px Inter,sans-serif;color:var(--ink)}
+.lead-fields input{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--surface);box-sizing:border-box}
+.lead-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.lead-ok{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--text)}
+@media (max-width:720px){.lead-fields{grid-template-columns:1fr}.lead-actions .btn{width:100%}}
 </style>
 <script type="application/ld+json">
 {
@@ -151,7 +160,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 <header style="border-bottom: 1px solid var(--border)">
 <div class="wrap hdr" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; flex-wrap: wrap">
 <a class="brand" href="/" style="font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none">die Fördertante</a>
-<div class="hr"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dunkles Design einschalten" title="Design wechseln"><svg class="icon-moon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2 3.1A7.2 7.2 0 1 0 16.9 12 5.6 5.6 0 0 1 11.2 3.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="icon-sun" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.4v1.8M10 15.8v1.8M2.4 10h1.8M15.8 10h1.8M4.6 4.6l1.3 1.3M14.1 14.1l1.3 1.3M15.4 4.6l-1.3 1.3M5.9 14.1l-1.3 1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="lang" aria-label="Sprache"><span aria-current="true">DE</span><span aria-hidden="true" style="min-width:auto;color:var(--lang-sep);text-decoration:none">|</span><a href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav><a class="btn hbtn" href="https://calendar.app.google/BDzVZ3B8WUSmh1j77" data-track="booking-cta" style="min-height: 44px; padding: 0 22px; font-size: 15px"><span>Grant Check<span class="hx"> buchen</span></span></a></div>
+<div class="hr"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dunkles Design einschalten" title="Design wechseln"><svg class="icon-moon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2 3.1A7.2 7.2 0 1 0 16.9 12 5.6 5.6 0 0 1 11.2 3.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="icon-sun" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.4v1.8M10 15.8v1.8M2.4 10h1.8M15.8 10h1.8M4.6 4.6l1.3 1.3M14.1 14.1l1.3 1.3M15.4 4.6l-1.3 1.3M5.9 14.1l-1.3 1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="lang" aria-label="Sprache"><span aria-current="true">DE</span><span aria-hidden="true" style="min-width:auto;color:var(--lang-sep);text-decoration:none">|</span><a href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav><a class="btn hbtn" href="https://calendar.app.google/BDzVZ3B8WUSmh1j77" data-track="booking-cta" data-cta-location="header" style="min-height: 44px; padding: 0 22px; font-size: 15px"><span>Erstgespräch<span class="hx"> buchen</span></span></a></div>
 </div>
 </header>
 
@@ -203,10 +212,34 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 <p class="note" id="result-next"></p>
 <p class="note" id="result-honest"></p>
 <div class="btns" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
-<a class="btn" id="cta-book" href="https://calendar.app.google/BDzVZ3B8WUSmh1j77" data-track="booking-cta">Kostenloses 15-Min.-Erstgespräch buchen</a>
+<a class="btn" id="cta-book" href="https://calendar.app.google/BDzVZ3B8WUSmh1j77" data-track="booking-cta" data-cta-location="foerder_check_result">Kostenloses 15-Min.-Erstgespräch buchen</a>
 <a class="btn2" id="cta-check" href="/#offers">Oder direkt mit dem Grant Check (€ 290) starten</a>
 </div>
 <p class="micro">In 15 Minuten bekommen Sie ein ehrliches Ja oder Nein — ohne Verkaufsdruck.</p>
+<div class="lead-soft" id="email-lead">
+<h3>Noch nicht bereit für einen Termin?</h3>
+<p>Ergebnis &amp; passende Checkliste per E-Mail erhalten. Ohne Kalender, ohne Verpflichtung.</p>
+<form id="fc-lead-form" novalidate>
+<div class="lead-fields">
+<label for="fc-lead-email">E-Mail-Adresse<input id="fc-lead-email" name="email" type="email" autocomplete="email" required></label>
+<label for="fc-lead-name">Name <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="fc-lead-name" name="fullname" type="text" autocomplete="name"></label>
+</div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<input type="hidden" name="standort" id="fc-h-location">
+<input type="hidden" name="phase" id="fc-h-size">
+<input type="hidden" name="vorhaben" id="fc-h-goal">
+<input type="hidden" name="budget" id="fc-h-budget">
+<input type="hidden" name="zeitrahmen" id="fc-h-timing">
+<input type="hidden" name="empfehlung" id="fc-h-track">
+<input type="hidden" name="checkliste" id="fc-h-checklist">
+<p id="fc-lead-err" class="t16" role="alert" hidden style="margin:12px 0 0;font-size:14px;color:var(--error)"></p>
+<div class="lead-actions">
+<button type="submit" class="btn" id="fc-lead-send">Ergebnis per E-Mail erhalten</button>
+</div>
+<p class="micro">Ihre Angaben gehen an info@inekehellingman.com und werden nur verwendet, um Ihnen das Ergebnis und die passende Checkliste zu schicken. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+</form>
+<p class="lead-ok" id="fc-lead-ok" hidden>Geschickt! Ihre Angaben sind bei mir angekommen. Ich schicke Ihnen das Ergebnis und die passende Checkliste per E-Mail.</p>
+</div>
 <p class="micro" id="result-grant">Der Grant Check kostet € 290 zzgl. USt. Sie bekommen eine schriftliche Förderlandkarte: 3 bis 5 passende Programme mit Fristen und Anforderungen, dazu eine ehrliche Einschätzung Ihrer Chancen.</p>
 <p class="micro" id="result-links"></p>
 <div class="navrow">
@@ -299,14 +332,9 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
   function track(name,params){
     params=params||{};
     try{
-      if(window.dataLayer&&typeof window.dataLayer.push==="function"){window.dataLayer.push(Object.assign({event:name},params))}
-      if(typeof window.gtag==="function"){window.gtag("event",name,params)}
+      if(typeof window.foerdertanteTrack==="function"){window.foerdertanteTrack(name,params)}
     }catch(e){}
   }
-  document.addEventListener("click",function(e){
-    var a=e.target.closest('[data-track="booking-cta"]');
-    if(a)track("booking_cta_click",{link_url:a.href||""});
-  });
 
   var QUESTIONS=[
     {id:"location",title:"Standort des Unternehmens",options:[
@@ -351,6 +379,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
   var answers={};
   var step=0;
   var started=false;
+  var lastMatch=null;
   var quizUi=document.getElementById("quiz-ui");
   var result=document.getElementById("result");
   var title=document.getElementById("q-title");
@@ -533,10 +562,38 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
     result.hidden=true;
   }
 
+  function checklistUrl(m){
+    var links=(m&&m.links)||[];
+    for(var i=0;i<links.length;i++){
+      if(String(links[i].href||"").indexOf("checkliste")!==-1) return "https://foerdertante.at"+links[i].href;
+    }
+    return "https://foerdertante.at/foerder-check/";
+  }
+
+  function fillLeadFields(m){
+    document.getElementById("fc-h-location").value=LABELS.location[answers.location]||"";
+    document.getElementById("fc-h-size").value=LABELS.size[answers.size]||"";
+    document.getElementById("fc-h-goal").value=LABELS.goal[answers.goal]||"";
+    document.getElementById("fc-h-budget").value=LABELS.budget[answers.budget]||"";
+    document.getElementById("fc-h-timing").value=LABELS.timing[answers.timing]||"";
+    document.getElementById("fc-h-track").value=m.title||"";
+    document.getElementById("fc-h-checklist").value=checklistUrl(m);
+  }
+
+  function resetLeadForm(){
+    var form=document.getElementById("fc-lead-form");
+    var ok=document.getElementById("fc-lead-ok");
+    var err=document.getElementById("fc-lead-err");
+    if(form){form.reset();form.hidden=false}
+    if(ok)ok.hidden=true;
+    if(err){err.hidden=true;err.textContent=""}
+  }
+
   function choose(value){
     var q=QUESTIONS[step];
     answers[q.id]=value;
     if(!started){started=true;track("foerder_check_start")}
+    track("foerder_check_step",{step_number:step+1,question_id:q.id});
     if(step<QUESTIONS.length-1){
       step+=1;
       renderStep();
@@ -547,6 +604,9 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 
   function showResult(){
     var m=match(answers);
+    lastMatch=m;
+    resetLeadForm();
+    fillLeadFields(m);
     document.getElementById("result-title").textContent=m.title;
     document.getElementById("result-lead").textContent=m.lead;
     document.getElementById("result-programs").innerHTML=m.programs.map(programCard).join("");
@@ -565,7 +625,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
     links.innerHTML=m.links.map(function(l){return '<a href="'+l.href+'">'+l.label+"</a>"}).join(" · ");
     quizUi.hidden=true;
     result.hidden=false;
-    track("foerder_check_complete",{match:m.title});
+    track("foerder_check_complete",{recommended_track:m.title});
     document.getElementById("result").scrollIntoView({block:"start"});
   }
 
@@ -587,8 +647,56 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
     answers={};
     step=0;
     started=false;
+    lastMatch=null;
+    resetLeadForm();
     renderStep();
   }
+
+  var leadForm=document.getElementById("fc-lead-form");
+  var leadErr=document.getElementById("fc-lead-err");
+  var leadOk=document.getElementById("fc-lead-ok");
+  var leadSend=document.getElementById("fc-lead-send");
+  function leadFail(msg){leadErr.textContent=msg;leadErr.hidden=false}
+  leadForm.addEventListener("input",function(){leadErr.hidden=true});
+  leadForm.addEventListener("submit",async function(e){
+    e.preventDefault();
+    var el=leadForm.elements;
+    if(el._honey.value)return;
+    var name=(el.fullname.value||"").trim();
+    var email=(el.email.value||"").trim();
+    if(!email)return leadFail("Bitte geben Sie Ihre E-Mail-Adresse an.");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return leadFail("Bitte überprüfen Sie Ihre E-Mail-Adresse.");
+    var payload={
+      name:name||"(ohne Namen)",
+      email:email,
+      standort:el.standort.value,
+      phase:el.phase.value,
+      vorhaben:el.vorhaben.value,
+      budget:el.budget.value,
+      zeitrahmen:el.zeitrahmen.value,
+      empfehlung:el.empfehlung.value,
+      checkliste:el.checkliste.value,
+      language:"Deutsch",
+      _subject:"Förder-Check Ergebnis für "+email+" (DE)",
+      _template:"table",
+      _replyto:email
+    };
+    leadSend.disabled=true;
+    leadSend.textContent="Wird gesendet …";
+    try{
+      var r=await fetch("https://formsubmit.co/ajax/info@inekehellingman.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)});
+      var j=await r.json().catch(function(){return {}});
+      if(!r.ok||String(j.success)!=="true")throw new Error();
+      leadForm.hidden=true;
+      leadOk.hidden=false;
+      track("foerder_check_email_lead",{recommended_track:(lastMatch&&lastMatch.title)||""});
+    }catch(_){
+      leadFail("Das Formular konnte nicht gesendet werden. Bitte schreiben Sie direkt an info@inekehellingman.com.");
+    }finally{
+      leadSend.disabled=false;
+      leadSend.textContent="Ergebnis per E-Mail erhalten";
+    }
+  });
 
   back.addEventListener("click",goBack);
   restart.addEventListener("click",reset);
@@ -628,5 +736,6 @@ form.addEventListener('submit',async e=>{
 });
 }
 </script>
+<script src="/assets/js/tracking.js" defer></script>
 </body>
 </html>
