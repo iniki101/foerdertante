@@ -94,7 +94,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 .lead-soft h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 8px;color:var(--ink)}
 .lead-soft p{margin:0 0 14px;font-size:16px;line-height:1.6;color:var(--text)}
 .lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lead-fields label{display:flex;flex-direction:column;gap:6px;font:600 14px Inter,sans-serif;color:var(--ink)}
+.lead-fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font:600 14px Inter,sans-serif;color:var(--ink);min-height:68px}
 .lead-fields input{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--surface);box-sizing:border-box}
 .lead-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .lead-ok{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--text)}
@@ -222,7 +222,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 <form id="fc-lead-form" novalidate>
 <div class="lead-fields">
 <label for="fc-lead-email">E-Mail-Adresse<input id="fc-lead-email" name="email" type="email" autocomplete="email" required></label>
-<label for="fc-lead-name">Name <span style="font-weight:400;color:var(--muted)">(optional)</span><input id="fc-lead-name" name="fullname" type="text" autocomplete="name"></label>
+<label for="fc-lead-name">Name (optional)<input id="fc-lead-name" name="fullname" type="text" autocomplete="name"></label>
 </div>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <input type="hidden" name="standort" id="fc-h-location">
