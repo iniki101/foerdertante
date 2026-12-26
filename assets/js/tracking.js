@@ -1,7 +1,9 @@
-/* Fördertante tracking scaffold.
-   Fill in the three IDs below when GA4 / Google Ads go live.
+/* Fördertante tracking.
+   GTM is active (consent-gated). Fill ga4Id / googleAdsId / adsBookingLabel
+   when direct GA4 or Google Ads tags go live alongside the container.
    While every ID is empty: no third-party scripts, no cookie banner, no tracking cookies. */
 window.FOERDERTANTE_TRACKING = {
+  gtmId: "GTM-MZH93Q3L",
   ga4Id: "",           // e.g. "G-XXXXXXXXXX"
   googleAdsId: "",     // e.g. "AW-XXXXXXXXXX"
   adsBookingLabel: ""  // e.g. "AbCdEfGhIjKlMnOpQrS"
@@ -9,16 +11,17 @@ window.FOERDERTANTE_TRACKING = {
 
 (function () {
   var cfg = window.FOERDERTANTE_TRACKING || {};
+  var gtmId = String(cfg.gtmId || "").trim();
   var ga4Id = String(cfg.ga4Id || "").trim();
   var googleAdsId = String(cfg.googleAdsId || "").trim();
   var adsBookingLabel = String(cfg.adsBookingLabel || "").trim();
   var CONSENT_KEY = "foerdertante_consent";
   var isEn = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
-  var gtagReady = false;
+  var tagsReady = false;
   var bannerEl = null;
 
   function trackingConfigured() {
-    return !!(ga4Id || googleAdsId);
+    return !!(gtmId || ga4Id || googleAdsId);
   }
 
   function readConsent() {
@@ -39,7 +42,7 @@ window.FOERDERTANTE_TRACKING = {
     if (isEn) {
       return {
         title: "Cookies for statistics",
-        body: "We only load Google Analytics and Google Ads after you agree. Necessary cookies keep the site working.",
+        body: "We only load Google Tag Manager, Google Analytics and Google Ads after you agree. Necessary cookies keep the site working.",
         necessary: "Necessary only",
         accept: "Accept statistics",
         settings: "Cookie settings",
@@ -49,7 +52,7 @@ window.FOERDERTANTE_TRACKING = {
     }
     return {
       title: "Cookies für Statistik",
-      body: "Google Analytics und Google Ads laden wir nur nach Ihrer Zustimmung. Notwendige Speicherung hält die Website funktionsfähig.",
+      body: "Google Tag Manager, Google Analytics und Google Ads laden wir nur nach Ihrer Zustimmung. Notwendige Speicherung hält die Website funktionsfähig.",
       necessary: "Nur notwendige",
       accept: "Statistik akzeptieren",
       settings: "Cookie-Einstellungen",
@@ -67,8 +70,16 @@ window.FOERDERTANTE_TRACKING = {
     }
   }
 
-  function loadGtag() {
-    if (gtagReady || !trackingConfigured()) return;
+  function loadScript(src) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  function loadTracking() {
+    if (tagsReady || !trackingConfigured()) return;
+    if (readConsent() !== "statistics") return;
     ensureGtag();
     window.gtag("consent", "default", {
       ad_storage: "denied",
@@ -78,31 +89,39 @@ window.FOERDERTANTE_TRACKING = {
       wait_for_update: 500
     });
     window.gtag("consent", "update", {
-      ad_storage: googleAdsId ? "granted" : "denied",
-      analytics_storage: ga4Id ? "granted" : "denied",
-      ad_user_data: googleAdsId ? "granted" : "denied",
-      ad_personalization: googleAdsId ? "granted" : "denied"
+      ad_storage: "granted",
+      analytics_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted"
     });
     window.gtag("js", new Date());
-    if (ga4Id) window.gtag("config", ga4Id, { anonymize_ip: true });
-    if (googleAdsId) window.gtag("config", googleAdsId);
-    var id = ga4Id || googleAdsId;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(s);
-    gtagReady = true;
+    if (gtmId) {
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(gtmId));
+    }
+    if (ga4Id || googleAdsId) {
+      if (ga4Id) window.gtag("config", ga4Id, { anonymize_ip: true });
+      if (googleAdsId) window.gtag("config", googleAdsId);
+      loadScript(
+        "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4Id || googleAdsId)
+      );
+    }
+    tagsReady = true;
   }
 
   function canSend() {
-    return trackingConfigured() && readConsent() === "statistics" && typeof window.gtag === "function";
+    return trackingConfigured() && readConsent() === "statistics";
   }
 
   window.foerdertanteTrack = function (name, params) {
     params = params || {};
     try {
       if (!canSend()) return;
-      window.gtag("event", name, params);
+      ensureGtag();
+      window.dataLayer.push(Object.assign({ event: name }, params));
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params);
+      }
       if (name === "booking_cta_click" && googleAdsId && adsBookingLabel) {
         window.gtag("event", "conversion", {
           send_to: googleAdsId + "/" + adsBookingLabel,
@@ -172,7 +191,7 @@ window.FOERDERTANTE_TRACKING = {
       bannerEl.querySelector(".ft-acc").addEventListener("click", function () {
         writeConsent("statistics");
         hideBanner();
-        loadGtag();
+        loadTracking();
       });
     }
     bannerEl.querySelector("h2").textContent = t.title;
@@ -214,7 +233,7 @@ window.FOERDERTANTE_TRACKING = {
     if (!trackingConfigured()) return;
     addFooterLink();
     var consent = readConsent();
-    if (consent === "statistics") loadGtag();
+    if (consent === "statistics") loadTracking();
     else if (consent !== "necessary") showBanner();
   }
 
