@@ -1,10 +1,10 @@
 /* Fördertante tracking.
-   GTM is active (consent-gated). Fill ga4Id / googleAdsId / adsBookingLabel
-   when direct GA4 or Google Ads tags go live alongside the container.
+   GTM and GA4 are active (consent-gated). Fill googleAdsId / adsBookingLabel
+   when direct Google Ads tags go live alongside the container.
    While every ID is empty: no third-party scripts, no cookie banner, no tracking cookies. */
 window.FOERDERTANTE_TRACKING = {
   gtmId: "GTM-MZH93Q3L",
-  ga4Id: "",           // e.g. "G-XXXXXXXXXX"
+  ga4Id: "G-3NQW62RP01",
   googleAdsId: "",     // e.g. "AW-XXXXXXXXXX"
   adsBookingLabel: ""  // e.g. "AbCdEfGhIjKlMnOpQrS"
 };
