@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://foerdertante.at/</loc>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://foerdertante.at/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://foerdertante.at/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://foerdertante.at/"/>
@@ -14,7 +15,7 @@
   </url>
   <url>
     <loc>https://foerdertante.at/foerderantrag-schreiben-lassen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://foerdertante.at/ffg-basisprogramm-antrag-schreiben/</loc>
@@ -22,7 +23,7 @@
   </url>
   <url>
     <loc>https://foerdertante.at/wirtschaftsagentur-wien-foerderantrag/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://foerdertante.at/aws-transfair-start-antrag/</loc>
@@ -30,11 +31,11 @@
   </url>
   <url>
     <loc>https://foerdertante.at/ressourcen/ffg-checkliste/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://foerdertante.at/ressourcen/wirtschaftsagentur-wien-checkliste/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://foerdertante.at/foerder-check/</loc>
